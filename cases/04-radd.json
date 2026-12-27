@@ -1,0 +1,207 @@
+[
+  {
+    "id": "radd-001",
+    "title": "Daughter alone",
+    "source": "radd (Uthman/Ali)",
+    "heirs": {
+      "daughter": 1
+    },
+    "expected": {
+      "daughter": "1"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-002",
+    "title": "2 daughters alone",
+    "source": "radd",
+    "heirs": {
+      "daughter": 2
+    },
+    "expected": {
+      "daughter": "1"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-003",
+    "title": "Mother + daughter (1:3)",
+    "source": "radd",
+    "heirs": {
+      "mother": 1,
+      "daughter": 1
+    },
+    "expected": {
+      "mother": "1/4",
+      "daughter": "3/4"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-004",
+    "title": "Husband + daughter (no radd to spouse)",
+    "source": "radd; spouses excluded",
+    "heirs": {
+      "husband": 1,
+      "daughter": 1
+    },
+    "expected": {
+      "husband": "1/4",
+      "daughter": "3/4"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-005",
+    "title": "Wife + mother + daughter",
+    "source": "radd; spouses excluded",
+    "heirs": {
+      "wife": 1,
+      "mother": 1,
+      "daughter": 1
+    },
+    "expected": {
+      "wife": "1/8",
+      "mother": "7/32",
+      "daughter": "21/32"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-006",
+    "title": "Husband + daughter + son's daughter",
+    "source": "radd; spouses excluded",
+    "heirs": {
+      "husband": 1,
+      "daughter": 1,
+      "daughterOfSon": 1
+    },
+    "expected": {
+      "husband": "1/4",
+      "daughter": "9/16",
+      "daughterOfSon": "3/16"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-007",
+    "title": "Mother + maternal brother",
+    "source": "radd",
+    "heirs": {
+      "mother": 1,
+      "maternalBrother": 1
+    },
+    "expected": {
+      "mother": "2/3",
+      "maternalBrother": "1/3"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-008",
+    "title": "Paternal grandmother + maternal sister",
+    "source": "radd",
+    "heirs": {
+      "grandmother": 1,
+      "maternalSister": 1
+    },
+    "expected": {
+      "grandmother": "1/2",
+      "maternalSister": "1/2"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-009",
+    "title": "Wife + mother",
+    "source": "radd; spouses excluded",
+    "heirs": {
+      "wife": 1,
+      "mother": 1
+    },
+    "expected": {
+      "wife": "1/4",
+      "mother": "3/4"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-010",
+    "title": "Wife alone (classical: 1/4, surplus to Bayt al-Mal)",
+    "source": "Classical four schools: no radd to a spouse",
+    "heirs": {
+      "wife": 1
+    },
+    "expected": {
+      "wife": "1/4"
+    },
+    "radd": false
+  },
+  {
+    "id": "radd-011",
+    "title": "Wife alone — contemporary: radd to the sole spouse",
+    "source": "Later Hanafi/Hanbali fatwa; Egyptian Law 77/1943 art. 30",
+    "input": {
+      "raddToSpouseMode": "contemporary"
+    },
+    "heirs": {
+      "wife": 1
+    },
+    "expected": {
+      "wife": "1"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-012",
+    "title": "Husband alone — contemporary: radd to the sole spouse",
+    "source": "Later Hanafi/Hanbali fatwa; modern codes",
+    "input": {
+      "raddToSpouseMode": "contemporary"
+    },
+    "heirs": {
+      "husband": 1
+    },
+    "expected": {
+      "husband": "1"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-013",
+    "title": "Husband + daughter — contemporary flag changes nothing (blood relative takes the radd)",
+    "source": "Radd to blood relatives precedes the spouse",
+    "input": {
+      "raddToSpouseMode": "contemporary"
+    },
+    "heirs": {
+      "husband": 1,
+      "daughter": 1
+    },
+    "expected": {
+      "husband": "1/4",
+      "daughter": "3/4"
+    },
+    "radd": true
+  },
+  {
+    "id": "radd-014",
+    "title": "Wife + daughter's son — contemporary flag: distant kindred precede the spouse (Hanafi/Hanbali)",
+    "source": "Egyptian Law 77/1943 art. 30: spouse radd only with no dhawu al-arham",
+    "madhabs": [
+      "hanafi",
+      "hanbali"
+    ],
+    "input": {
+      "raddToSpouseMode": "contemporary"
+    },
+    "heirs": {
+      "wife": 1,
+      "sonOfDaughter": 1
+    },
+    "expected": {
+      "wife": "1/4",
+      "sonOfDaughter": "3/4"
+    }
+  }
+]

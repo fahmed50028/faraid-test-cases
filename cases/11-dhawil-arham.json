@@ -1,0 +1,394 @@
+[
+  {
+    "id": "ar-001",
+    "title": "Daughter's son alone (Hanafi/Hanbali: takes all; classical Maliki/Shafi'i: Bayt al-Mal)",
+    "source": "Al-Sirajiyya (qaraba); Zad al-Mustaqni' (tanzil); Maliki/Shafi'i classical: no inheritance",
+    "heirs": {
+      "sonOfDaughter": 1
+    },
+    "expected": {
+      "sonOfDaughter": "1"
+    },
+    "overrides": {
+      "maliki": {
+        "expected": {
+          "sonOfDaughter": "0"
+        }
+      },
+      "shafii": {
+        "expected": {
+          "sonOfDaughter": "0"
+        }
+      }
+    }
+  },
+  {
+    "id": "ar-002",
+    "title": "Wife + daughter's daughter (wife 1/4 — a daughter's child is not a Sunni 'child')",
+    "source": "Q 4:12; Al-Sirajiyya",
+    "heirs": {
+      "wife": 1,
+      "daughterOfDaughter": 1
+    },
+    "expected": {
+      "wife": "1/4",
+      "daughterOfDaughter": "3/4"
+    },
+    "overrides": {
+      "maliki": {
+        "expected": {
+          "daughterOfDaughter": "0"
+        }
+      },
+      "shafii": {
+        "expected": {
+          "daughterOfDaughter": "0"
+        }
+      }
+    }
+  },
+  {
+    "id": "ar-003",
+    "title": "Daughter's son + daughter's daughter (qaraba 2:1; tanzil equal)",
+    "source": "Al-Sirajiyya (Abu Yusuf: by bodies); Zad al-Mustaqni' (bil-sawiyya)",
+    "heirs": {
+      "sonOfDaughter": 1,
+      "daughterOfDaughter": 1
+    },
+    "expected": {
+      "sonOfDaughter": "2/3",
+      "daughterOfDaughter": "1/3"
+    },
+    "overrides": {
+      "hanbali": {
+        "expected": {
+          "sonOfDaughter": "1/2",
+          "daughterOfDaughter": "1/2"
+        }
+      },
+      "maliki": {
+        "expected": {
+          "sonOfDaughter": "0",
+          "daughterOfDaughter": "0"
+        }
+      },
+      "shafii": {
+        "expected": {
+          "sonOfDaughter": "0",
+          "daughterOfDaughter": "0"
+        }
+      }
+    }
+  },
+  {
+    "id": "ar-004",
+    "title": "Contemporary Maliki/Shafi'i: daughter's son + daughter's daughter inherit by tanzil",
+    "source": "Later Maliki/Shafi'i fatwa (ahl al-tanzil)",
+    "madhabs": [
+      "maliki",
+      "shafii"
+    ],
+    "input": {
+      "dhawilArhamMode": "contemporary"
+    },
+    "heirs": {
+      "sonOfDaughter": 1,
+      "daughterOfDaughter": 1
+    },
+    "expected": {
+      "sonOfDaughter": "1/2",
+      "daughterOfDaughter": "1/2"
+    }
+  },
+  {
+    "id": "ar-005",
+    "title": "Daughter's daughter + maternal grandfather (qaraba: class 1 excludes class 2; tanzil: daughter + mother, radd 3:1)",
+    "source": "Al-Sirajiyya; Zad al-Mustaqni'",
+    "madhabs": [
+      "hanafi",
+      "hanbali"
+    ],
+    "heirs": {
+      "daughterOfDaughter": 1,
+      "maternalGrandfather": 1
+    },
+    "expected": {
+      "daughterOfDaughter": "1",
+      "maternalGrandfather": "0"
+    },
+    "overrides": {
+      "hanbali": {
+        "expected": {
+          "daughterOfDaughter": "3/4",
+          "maternalGrandfather": "1/4"
+        }
+      }
+    }
+  },
+  {
+    "id": "ar-006",
+    "title": "Full sister's son + full brother's daughter (qaraba 2:1 by bodies; tanzil: brother 2/3, sister 1/3)",
+    "source": "Al-Sirajiyya; Zad al-Mustaqni'",
+    "madhabs": [
+      "hanafi",
+      "hanbali"
+    ],
+    "heirs": {
+      "sonOfSister": 1,
+      "daughterOfBrother": 1
+    },
+    "expected": {
+      "sonOfSister": "2/3",
+      "daughterOfBrother": "1/3"
+    },
+    "overrides": {
+      "hanbali": {
+        "expected": {
+          "sonOfSister": "1/3",
+          "daughterOfBrother": "2/3"
+        }
+      }
+    }
+  },
+  {
+    "id": "ar-007",
+    "title": "Husband + full sister's son (spouse first, kindred take the residue)",
+    "source": "Al-Sirajiyya; Zad al-Mustaqni'",
+    "madhabs": [
+      "hanafi",
+      "hanbali"
+    ],
+    "heirs": {
+      "husband": 1,
+      "sonOfSister": 1
+    },
+    "expected": {
+      "husband": "1/2",
+      "sonOfSister": "1/2"
+    }
+  },
+  {
+    "id": "ar-008",
+    "title": "Paternal aunt + maternal aunt (2/3 : 1/3 in both methods)",
+    "source": "Al-Sirajiyya (class 4 sides); Zad al-Mustaqni' (aunt as father, maternal aunt as mother)",
+    "madhabs": [
+      "hanafi",
+      "hanbali"
+    ],
+    "heirs": {
+      "paternalAunt": 1,
+      "maternalAunt": 1
+    },
+    "expected": {
+      "paternalAunt": "2/3",
+      "maternalAunt": "1/3"
+    }
+  },
+  {
+    "id": "ar-009",
+    "title": "Paternal aunt + maternal uncle + maternal aunt (qaraba: mother's side 2:1; tanzil: equal)",
+    "source": "Al-Sirajiyya; Zad al-Mustaqni'",
+    "madhabs": [
+      "hanafi",
+      "hanbali"
+    ],
+    "heirs": {
+      "paternalAunt": 1,
+      "maternalUncle": 1,
+      "maternalAunt": 1
+    },
+    "expected": {
+      "paternalAunt": "2/3",
+      "maternalUncle": "2/9",
+      "maternalAunt": "1/9"
+    },
+    "overrides": {
+      "hanbali": {
+        "expected": {
+          "maternalUncle": "1/6",
+          "maternalAunt": "1/6"
+        }
+      }
+    }
+  },
+  {
+    "id": "ar-010",
+    "title": "Husband + paternal aunt + maternal aunt (residue 1/2 split 2:1)",
+    "source": "Al-Sirajiyya; Zad al-Mustaqni'",
+    "madhabs": [
+      "hanafi",
+      "hanbali"
+    ],
+    "heirs": {
+      "husband": 1,
+      "paternalAunt": 1,
+      "maternalAunt": 1
+    },
+    "expected": {
+      "husband": "1/2",
+      "paternalAunt": "1/3",
+      "maternalAunt": "1/6"
+    }
+  },
+  {
+    "id": "ar-011",
+    "title": "Paternal brother's daughter + full sister's son (qaraba: full strength wins; tanzil: sister 1/2, paternal brother residue)",
+    "source": "Al-Sirajiyya; Zad al-Mustaqni'",
+    "madhabs": [
+      "hanafi",
+      "hanbali"
+    ],
+    "heirs": {
+      "daughterOfPaternalBrother": 1,
+      "sonOfSister": 1
+    },
+    "expected": {
+      "daughterOfPaternalBrother": "0",
+      "sonOfSister": "1"
+    },
+    "overrides": {
+      "hanbali": {
+        "expected": {
+          "daughterOfPaternalBrother": "1/2",
+          "sonOfSister": "1/2"
+        }
+      }
+    }
+  },
+  {
+    "id": "ar-012",
+    "title": "Daughter + daughter's son (a fard heir excludes the kindred; radd to the daughter)",
+    "source": "Ijma': dhawu al-arham inherit only with no fard heir / asaba",
+    "heirs": {
+      "daughter": 1,
+      "sonOfDaughter": 1
+    },
+    "expected": {
+      "daughter": "1",
+      "sonOfDaughter": "0"
+    },
+    "radd": true
+  },
+  {
+    "id": "ar-013",
+    "title": "Full uncle + daughter's daughter (an asaba excludes the kindred)",
+    "source": "Ijma'",
+    "heirs": {
+      "uncle": 1,
+      "daughterOfDaughter": 1
+    },
+    "expected": {
+      "uncle": "1",
+      "daughterOfDaughter": "0"
+    }
+  },
+  {
+    "id": "ar-014",
+    "title": "2 maternal sibling's sons + full sister's daughter (qaraba: full beats maternal; tanzil: sister + maternal brother, radd 3:1)",
+    "source": "Al-Sirajiyya; Zad al-Mustaqni'",
+    "madhabs": [
+      "hanafi",
+      "hanbali"
+    ],
+    "heirs": {
+      "sonOfMaternalSibling": 2,
+      "daughterOfSister": 1
+    },
+    "expected": {
+      "sonOfMaternalSibling": "0",
+      "daughterOfSister": "1"
+    },
+    "overrides": {
+      "hanbali": {
+        "expected": {
+          "sonOfMaternalSibling": "1/4",
+          "daughterOfSister": "3/4"
+        }
+      }
+    }
+  },
+  {
+    "id": "ar-015",
+    "title": "Maternal grandfather + maternal uncle (both methods: grandfather takes all)",
+    "source": "Al-Sirajiyya (class 2 before 4); Zad al-Mustaqni' (nearer to the mother)",
+    "madhabs": [
+      "hanafi",
+      "hanbali"
+    ],
+    "heirs": {
+      "maternalGrandfather": 1,
+      "maternalUncle": 1
+    },
+    "expected": {
+      "maternalGrandfather": "1",
+      "maternalUncle": "0"
+    }
+  },
+  {
+    "id": "ar-016",
+    "title": "Wife + maternal grandfather",
+    "source": "Q 4:12; Al-Sirajiyya; Zad al-Mustaqni'",
+    "heirs": {
+      "wife": 1,
+      "maternalGrandfather": 1
+    },
+    "expected": {
+      "wife": "1/4",
+      "maternalGrandfather": "3/4"
+    },
+    "overrides": {
+      "maliki": {
+        "expected": {
+          "maternalGrandfather": "0"
+        }
+      },
+      "shafii": {
+        "expected": {
+          "maternalGrandfather": "0"
+        }
+      }
+    }
+  },
+  {
+    "id": "ar-017",
+    "title": "2 daughter's sons + daughter's daughter (qaraba 2:2:1; tanzil equal heads)",
+    "source": "Al-Sirajiyya; Zad al-Mustaqni'",
+    "madhabs": [
+      "hanafi",
+      "hanbali"
+    ],
+    "heirs": {
+      "sonOfDaughter": 2,
+      "daughterOfDaughter": 1
+    },
+    "expected": {
+      "sonOfDaughter": "4/5",
+      "daughterOfDaughter": "1/5"
+    },
+    "overrides": {
+      "hanbali": {
+        "expected": {
+          "sonOfDaughter": "2/3",
+          "daughterOfDaughter": "1/3"
+        }
+      }
+    }
+  },
+  {
+    "id": "ar-018",
+    "title": "Wife + father + mother + daughter's son (Gharrawayn still applies; kindred excluded)",
+    "source": "Umar's ruling; kindred never alter a named case",
+    "heirs": {
+      "wife": 1,
+      "father": 1,
+      "mother": 1,
+      "sonOfDaughter": 1
+    },
+    "expected": {
+      "wife": "1/4",
+      "mother": "1/4",
+      "father": "1/2",
+      "sonOfDaughter": "0"
+    }
+  }
+]

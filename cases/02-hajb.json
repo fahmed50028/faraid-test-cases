@@ -1,0 +1,302 @@
+[
+  {
+    "id": "hajb-001",
+    "title": "Father excludes grandfather",
+    "source": "ijma'",
+    "heirs": {
+      "father": 1,
+      "grandfather": 1,
+      "son": 1
+    },
+    "expected": {
+      "father": "1/6",
+      "grandfather": "0",
+      "son": "5/6"
+    }
+  },
+  {
+    "id": "hajb-002",
+    "title": "Mother excludes paternal grandmother",
+    "source": "ijma'",
+    "heirs": {
+      "mother": 1,
+      "grandmother": 1,
+      "son": 1
+    },
+    "expected": {
+      "mother": "1/6",
+      "grandmother": "0",
+      "son": "5/6"
+    }
+  },
+  {
+    "id": "hajb-003",
+    "title": "Mother excludes maternal grandmother",
+    "source": "ijma'",
+    "heirs": {
+      "mother": 1,
+      "maternalGrandmother": 1,
+      "son": 1
+    },
+    "expected": {
+      "mother": "1/6",
+      "maternalGrandmother": "0",
+      "son": "5/6"
+    }
+  },
+  {
+    "id": "hajb-004",
+    "title": "Father + paternal grandmother + son",
+    "source": "Al-Mughni (Hanbali: grandmother inherits with her son)",
+    "heirs": {
+      "father": 1,
+      "grandmother": 1,
+      "son": 1
+    },
+    "expected": {
+      "father": "1/6",
+      "grandmother": "0",
+      "son": "5/6"
+    },
+    "overrides": {
+      "hanbali": {
+        "expected": {
+          "grandmother": "1/6",
+          "son": "2/3"
+        }
+      }
+    }
+  },
+  {
+    "id": "hajb-005",
+    "title": "Father does not exclude maternal grandmother",
+    "source": "ijma'",
+    "heirs": {
+      "father": 1,
+      "maternalGrandmother": 1,
+      "son": 1
+    },
+    "expected": {
+      "father": "1/6",
+      "maternalGrandmother": "1/6",
+      "son": "2/3"
+    }
+  },
+  {
+    "id": "hajb-006",
+    "title": "Father + both grandmothers + son",
+    "source": "Al-Mughni",
+    "heirs": {
+      "father": 1,
+      "grandmother": 1,
+      "maternalGrandmother": 1,
+      "son": 1
+    },
+    "expected": {
+      "father": "1/6",
+      "grandmother": "0",
+      "maternalGrandmother": "1/6",
+      "son": "2/3"
+    },
+    "overrides": {
+      "hanbali": {
+        "expected": {
+          "grandmother": "1/12",
+          "maternalGrandmother": "1/12"
+        }
+      }
+    }
+  },
+  {
+    "id": "hajb-007",
+    "title": "Both grandmothers share 1/6",
+    "source": "Abu Bakr & Umar's ruling",
+    "heirs": {
+      "grandmother": 1,
+      "maternalGrandmother": 1,
+      "son": 1
+    },
+    "expected": {
+      "grandmother": "1/12",
+      "maternalGrandmother": "1/12",
+      "son": "5/6"
+    }
+  },
+  {
+    "id": "hajb-008",
+    "title": "Full brother excludes paternal brother",
+    "source": "ijma'",
+    "heirs": {
+      "wife": 1,
+      "brother": 1,
+      "paternalBrother": 1
+    },
+    "expected": {
+      "wife": "1/4",
+      "brother": "3/4",
+      "paternalBrother": "0"
+    }
+  },
+  {
+    "id": "hajb-009",
+    "title": "Paternal brother excludes uncle",
+    "source": "ijma'",
+    "heirs": {
+      "mother": 1,
+      "paternalBrother": 1,
+      "uncle": 1
+    },
+    "expected": {
+      "mother": "1/3",
+      "paternalBrother": "2/3",
+      "uncle": "0"
+    }
+  },
+  {
+    "id": "hajb-010",
+    "title": "Daughter excludes maternal siblings",
+    "source": "4:12 (kalala)",
+    "heirs": {
+      "daughter": 1,
+      "maternalBrother": 1,
+      "uncle": 1
+    },
+    "expected": {
+      "daughter": "1/2",
+      "maternalBrother": "0",
+      "uncle": "1/2"
+    }
+  },
+  {
+    "id": "hajb-011",
+    "title": "Grandfather excludes maternal siblings",
+    "source": "ijma'",
+    "heirs": {
+      "grandfather": 1,
+      "maternalBrother": 1,
+      "mother": 1
+    },
+    "expected": {
+      "mother": "1/3",
+      "grandfather": "2/3",
+      "maternalBrother": "0"
+    }
+  },
+  {
+    "id": "hajb-012",
+    "title": "Son's son excludes full brother",
+    "source": "ijma'",
+    "heirs": {
+      "wife": 1,
+      "sonOfSon": 1,
+      "brother": 1
+    },
+    "expected": {
+      "wife": "1/8",
+      "sonOfSon": "7/8",
+      "brother": "0"
+    }
+  },
+  {
+    "id": "hajb-013",
+    "title": "Son excludes son's son and son's daughter",
+    "source": "ijma'",
+    "heirs": {
+      "son": 1,
+      "sonOfSon": 1,
+      "daughterOfSon": 1
+    },
+    "expected": {
+      "son": "1",
+      "sonOfSon": "0",
+      "daughterOfSon": "0"
+    }
+  },
+  {
+    "id": "hajb-014",
+    "title": "Sister as asaba ma'a al-ghayr excludes paternal brother",
+    "source": "Al-Rahabiyya",
+    "heirs": {
+      "daughter": 1,
+      "sister": 1,
+      "paternalBrother": 1
+    },
+    "expected": {
+      "daughter": "1/2",
+      "sister": "1/2",
+      "paternalBrother": "0"
+    }
+  },
+  {
+    "id": "hajb-015",
+    "title": "Sister as asaba ma'a al-ghayr excludes uncle",
+    "source": "Al-Rahabiyya",
+    "heirs": {
+      "daughter": 1,
+      "sister": 1,
+      "uncle": 1
+    },
+    "expected": {
+      "daughter": "1/2",
+      "sister": "1/2",
+      "uncle": "0"
+    }
+  },
+  {
+    "id": "hajb-016",
+    "title": "Excluded siblings still reduce mother to 1/6",
+    "source": "4:11 (majority; Ibn Abbas dissents)",
+    "heirs": {
+      "father": 1,
+      "mother": 1,
+      "brother": 2
+    },
+    "expected": {
+      "mother": "1/6",
+      "father": "5/6",
+      "brother": "0"
+    }
+  },
+  {
+    "id": "hajb-017",
+    "title": "Grandfather + full brother",
+    "source": "Hanafi: Abu Bakr's view; others: Zayd's muqasama",
+    "heirs": {
+      "grandfather": 1,
+      "brother": 1
+    },
+    "expected": {
+      "grandfather": "1/2",
+      "brother": "1/2"
+    },
+    "overrides": {
+      "hanafi": {
+        "expected": {
+          "grandfather": "1",
+          "brother": "0"
+        }
+      }
+    }
+  },
+  {
+    "id": "hajb-018",
+    "title": "Grandfather + 3 full brothers (1/3 better than muqasama)",
+    "source": "Zayd b. Thabit",
+    "heirs": {
+      "grandfather": 1,
+      "brother": 3
+    },
+    "expected": {
+      "grandfather": "1/3",
+      "brother": "2/3"
+    },
+    "overrides": {
+      "hanafi": {
+        "expected": {
+          "grandfather": "1",
+          "brother": "0"
+        }
+      }
+    }
+  }
+]

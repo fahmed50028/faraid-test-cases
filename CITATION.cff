@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these cases, please cite them as below."
+type: dataset
+title: "FaraidPro test cases: 250 Islamic inheritance cases across five schools of law"
+authors:
+  - name: "FaraidPro"
+    website: "https://www.faraidpro.com"
+version: "1.0.0"
+date-released: "2026-12-28"
+url: "https://www.faraidpro.com/test-suite"
+repository-code: "https://github.com/fahmed50028/faraid-test-cases"
+license: CC-BY-4.0
+keywords:
+  - Islamic inheritance
+  - faraid
+  - mirath
+  - mawarith
+  - Islamic law
+  - test cases
+  - benchmark

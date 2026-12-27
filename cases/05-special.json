@@ -1,0 +1,60 @@
+[
+  {
+    "id": "special-001",
+    "title": "Al-Mushtaraka (Himariyya): husband + mother + 2 maternal brothers + full brother",
+    "source": "Umar's second ruling (Maliki, Shafi'i); Hanafi & Hanbali do not share",
+    "heirs": {
+      "husband": 1,
+      "mother": 1,
+      "maternalBrother": 2,
+      "brother": 1
+    },
+    "expected": {
+      "husband": "1/2",
+      "mother": "1/6",
+      "maternalBrother": "1/3",
+      "brother": "0"
+    },
+    "overrides": {
+      "maliki": {
+        "expected": {
+          "maternalBrother": "2/9",
+          "brother": "1/9"
+        }
+      },
+      "shafii": {
+        "expected": {
+          "maternalBrother": "2/9",
+          "brother": "1/9"
+        }
+      }
+    }
+  },
+  {
+    "id": "special-002",
+    "title": "Al-Akdariyya: husband + mother + grandfather + full sister",
+    "source": "Zayd b. Thabit; Hanafi: grandfather excludes sister",
+    "heirs": {
+      "husband": 1,
+      "mother": 1,
+      "grandfather": 1,
+      "sister": 1
+    },
+    "expected": {
+      "husband": "1/3",
+      "mother": "2/9",
+      "grandfather": "8/27",
+      "sister": "4/27"
+    },
+    "overrides": {
+      "hanafi": {
+        "expected": {
+          "husband": "1/2",
+          "mother": "1/3",
+          "grandfather": "1/6",
+          "sister": "0"
+        }
+      }
+    }
+  }
+]
